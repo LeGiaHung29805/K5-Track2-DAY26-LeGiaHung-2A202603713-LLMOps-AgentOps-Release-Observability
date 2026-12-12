@@ -3,13 +3,21 @@ from lab.canary import StickyRouter
 
 def test_ramp_only_changes_routing_for_new_sessions(monkeypatch):
     router = StickyRouter()
-    monkeypatch.setattr(router, "bucket", lambda _: 15)
+    buckets = {
+        "open-ticket": 15, "new-ticket": 15, "open-at-25": 35, "new-at-50": 35,
+    }
+    monkeypatch.setattr(router, "bucket", buckets.__getitem__)
     router.set_percent(5)
     assert router.assign("open-ticket") == "stable"
 
     router.set_percent(25)
     assert router.assign("open-ticket") == "stable"
     assert router.assign("new-ticket") == "canary"
+    assert router.assign("open-at-25") == "stable"
+
+    router.set_percent(50)
+    assert router.assign("open-at-25") == "stable"
+    assert router.assign("new-at-50") == "canary"
 
     router.set_percent(0)
     assert router.assign("new-ticket") == "canary"

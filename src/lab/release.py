@@ -66,6 +66,7 @@ def decide_and_record(*, release_id: str, gate_result: dict, candidate, baseline
     decision = gate_result["decision"]
     if decision not in ("PASS", "FAIL", "INCONCLUSIVE"):
         raise ValueError(f"Quyết định gate không hợp lệ: {decision}")
+    entry = registry.register(candidate)
     if override is not None:
         if override.get("name") not in policy["allowed_overrides"]:
             raise ValueError("Tên override không được policy cho phép.")
@@ -74,7 +75,6 @@ def decide_and_record(*, release_id: str, gate_result: dict, candidate, baseline
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"Override cần {field} là chuỗi không rỗng.")
 
-    entry = registry.register(candidate)
     if decision == "PASS":
         action = "promoted"
         registry.set_label(entry["version"], "production", reason=f"{release_id}: gate PASS")
