@@ -1,0 +1,19 @@
+Kiểm tra ngày 12/12/2026 trên Windows với Python 3.12.10.
+
+Langfuse: langfuse.auth_check() → HTTP 401
+Invalid credentials. Confirm that you've configured the correct host.
+Host đã cấu hình tại thời điểm kiểm tra: cloud.langfuse.com.
+
+Gemini: models.get(gemini-3.5-flash) thành công.
+Gemini: generate_content trên gemini-3.5-flash và gemini-2.5-flash → HTTP 403
+The Gemini API free tier is not available for this project.
+
+CP1 chưa có trace cloud từ lần chạy này.
+
+Kiểm tra sau khi thay khóa Langfuse: xác thực Langfuse thành công.
+Lần chạy CP1 tiếp theo vẫn dừng ở Gemini HTTP 403 do free tier không khả dụng cho project.
+
+Kiểm tra sau khi thay key Gemini ngày 12/12/2026:
+- Gemini 3.6 Flash bắt đầu sinh nội dung, sau đó trả HTTP 429 RESOURCE_EXHAUSTED ở giới hạn 5 yêu cầu/phút.
+- Chạy lại với nhịp gọi giới hạn và chờ theo RetryInfo. Cả bốn ví dụ đã chạy hết.
+- Langfuse API xác minh score user-feedback ở trace 821995d7708390fd4f8c1423ad9576d0.

@@ -1,0 +1,23 @@
+CP1 started UTC: 2026-12-12T08:41:49+00:00
+Langfuse client is authenticated and ready!
+
+=== Part 1: Google ADK + Langfuse ===
+
+--- Example 1: Hello world agent with a tool call ---
+Gemini returned HTTP 429. Waiting 7.0s before retry.
+Hello Langfuse 👋
+
+--- Example 2: Named and filterable traces ---
+Gemini returned HTTP 429. Waiting 58.5s before retry.
+Hello Langfuse 👋
+
+--- Example 3: Multi-agent pipeline with Workflow ---
+[researcher] * Langfuse is an open-source LLM engineering platform designed for observability, tracing, and monitoring AI applications.
+* It helps developers track key metrics—such as latency, token usage, and costs—while providing tools for prompt management and evaluations.
+[writer] Langfuse is a handy open-source platform that helps developers seamlessly monitor, trace, and evaluate their AI applications while keeping track of important metrics like latency, token usage, and costs.
+
+--- Example 4: Score traces with user feedback ---
+Waiting 49.9s for the Gemini request window.
+Hello Langfuse 👋
+Scored trace_id: 821995d7708390fd4f8c1423ad9576d0
+CP1 finished UTC: 2026-12-12T08:44:09+00:00
